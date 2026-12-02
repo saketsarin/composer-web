@@ -8,6 +8,18 @@ export class BrowserError extends Error {
   }
 }
 
+export class ConnectionTimeoutError extends BrowserError {
+  public readonly timeoutSeconds: number;
+
+  constructor(timeoutSeconds: number) {
+    super(
+      `Connection timed out after ${timeoutSeconds} seconds. The browser may be running but unresponsive. Try closing heavy tabs or restarting Chrome with remote debugging enabled.`
+    );
+    this.name = "ConnectionTimeoutError";
+    this.timeoutSeconds = timeoutSeconds;
+  }
+}
+
 export class SimulatorError extends Error {
   constructor(message: string) {
     super(message);

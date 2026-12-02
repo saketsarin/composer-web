@@ -1,6 +1,7 @@
 import { BrowserMonitor } from "../monitor";
 import { ComposerIntegration } from "../../shared/composer/integration";
 import { ToastService } from "../../shared/utils/toast";
+import { ConnectionTimeoutError } from "../../shared/utils/error-handler";
 
 export class BrowserCommandHandlers {
   private browserMonitor: BrowserMonitor;
@@ -101,6 +102,10 @@ export class BrowserCommandHandlers {
       await this.browserMonitor.connect();
       this.toastService.showConnectionSuccess();
     } catch (error: unknown) {
+      // Timeout already surfaced via ToastService in BrowserMonitor
+      if (error instanceof ConnectionTimeoutError) {
+        return;
+      }
       const msg = error instanceof Error ? error.message : String(error);
       this.toastService.showError(`Failed to connect: ${msg}`);
     }
