@@ -80,6 +80,12 @@ export class ToastService {
     this.showInfo("Successfully connected to browser tab");
   }
 
+  public showConnectionTimeout(timeoutSeconds: number) {
+    this.showError(
+      `Connection timed out after ${timeoutSeconds} seconds. The browser may be running but unresponsive. Try closing heavy tabs or restarting Chrome with remote debugging enabled.`
+    );
+  }
+
   public showLogsClearedSuccess() {
     this.showInfo("Browser logs cleared successfully");
   }

@@ -49,6 +49,8 @@ export interface ExtensionConfig {
   includeStyles: boolean;
   quality: number;
   remoteDebuggingUrl: string;
+  /** Seconds to wait for browser connection attempts before failing (default: 10). */
+  connectionTimeout: number;
   customKeybindings?: KeybindConfig[];
 }
 

@@ -68,6 +68,14 @@
           "default": "http://localhost:9222",
           "description": "The remote debugging URL for your browser (e.g., http://localhost:9222). Ensure your browser is started with the --remote-debugging-port flag."
         },
+        "composerWeb.connectionTimeout": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 120,
+          "description": "Seconds to wait when connecting to a browser before timing out. Useful when Chrome is running but unresponsive."
+        },
+
         "composerWeb.customKeybindings": {
           "type": "array",
           "default": [],

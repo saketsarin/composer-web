@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Connection attempts no longer hang indefinitely when the browser is running but unresponsive; they fail after a configurable timeout (default 10s) with a clear error toast ([#26](https://github.com/saketsarin/composer-web/issues/26))
+
+### Added
+
+- `composerWeb.connectionTimeout` setting to control browser connection timeout in seconds
+
 ## [1.0.8] - 2025-03-26
 
 ### Added
